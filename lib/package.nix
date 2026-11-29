@@ -5,6 +5,7 @@
   src,
   version,
   lib,
+  build-shared-libs ? true,
 }:
 stdenv.mkDerivation {
   inherit src version;
@@ -18,7 +19,7 @@ stdenv.mkDerivation {
   sourceRoot = "source";
 
   cmakeFlags = [
-    "-DBUILD_SHARED_LIBS=ON"
+    "-DBUILD_SHARED_LIBS=${if build-shared-libs then "ON" else "OFF"}"
     "-DCMAKE_INSTALL_LIBDIR=lib"
     "-DCMAKE_INSTALL_INCLUDEDIR=include"
     "-DTREE_SITTER_FEATURE_WASM=OFF"

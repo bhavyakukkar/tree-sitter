@@ -145,6 +145,11 @@
             inherit src version;
           };
 
+          lib-a = pkgs.callPackage ./lib/package.nix {
+            inherit src version;
+            build-shared-libs = false;
+          };
+
           cli = pkgs.callPackage ./crates/cli/package.nix {
             inherit src version;
             inherit (self.packages.${system}) test-grammars;
